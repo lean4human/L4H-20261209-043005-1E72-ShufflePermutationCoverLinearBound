@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-043005-1E72-ShufflePermutationCoverLinearBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an alphabet of size $k$. A word is even if each letter occurs an even number of times. For $n\\ge 1$, take a word $W$ of length $2n$. A permutation $\\gamma$ of $\\{1,\\ldots,n\\}$ covers $W$ if the positions of $W$ can be partitioned into two sets of size $n$ whose letters, read in their original order, give subwords $U$ and $V$ such that $U_i=V_{\\gamma(i)}$ for every $i$, or $V_i=U_{\\gamma(i)}$ for every $i$.\n\nLet $m_k(n)$ be the minimum size of a set of permutations that covers every even word of length $2n$ over the alphabet. Is it true that for every $k$ there is a constant $c_k$ such that $m_k(n)\\le c_k n$ for every integer $n\\ge 1$?",
+          "title": "Linear bounds for shuffle permutation covers (Grytczuk–Pawlik–Pleszczyński, Conjecture 3)",
+          "value": "The conjecture asks whether a single family with linearly many permutations can serve every even word at a given length. For two letters the authors show that cyclic shifts suffice. With eight letters a counting argument forces exponentially many permutations as the length grows."
+        },
+        "zh": {
+          "statement": "固定一个含 $k$ 个字母的字母表。如果每个字母在词中都出现偶数次，就称该词为偶词。对 $n\\ge 1$，取一个长度为 $2n$ 的词 $W$。如果可以把 $W$ 的位置分成两个各含 $n$ 个位置的集合，并按原有顺序读出子词 $U$ 和 $V$，使得对所有 $i$ 有 $U_i=V_{\\gamma(i)}$，或对所有 $i$ 有 $V_i=U_{\\gamma(i)}$，就称 $\\{1,\\ldots,n\\}$ 的排列 $\\gamma$ 覆盖 $W$。\n\n设 $m_k(n)$ 为能够覆盖该字母表上所有长度为 $2n$ 的偶词的排列集合的最小大小。对每个 $k$，是否存在常数 $c_k$，使得对每个整数 $n\\ge 1$ 都有 $m_k(n)\\le c_k n$？",
+          "title": "洗牌排列覆盖的线性上界（Grytczuk–Pawlik–Pleszczyński 猜想 3）",
+          "value": "猜想问的是，在固定字母表上，同一组数量仅随词长线性增长的排列能否覆盖该长度的所有偶词。原作者证明，二字母情形用循环移位即可。八字母情形的计数论证表明，所需排列数随词长指数增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarosław Grytczuk",
+          "Bartłomiej Pawlik",
+          "Mariusz Pleszczyński"
+        ],
+        "locator": "arXiv:2308.13882v2, §2.4, p. 8, Conjecture 3. Proposition 2 and §2.1, pp. 3–4, identify n as the half-length.",
+        "path": "README.md",
+        "prior_credit": "Grytczuk, Pawlik, and Pleszczyński posed Conjecture 3 and proved the binary case in Theorem 2. TrureTuring later formalized an eight-letter counting obstruction that refutes the full conjecture.",
+        "revision": "7d8fc5778bfad62f748ca1d18d8a2959a17f44f8",
+        "sha256": "bfe99e25fe1a3614e5935acb474a498b2589d31c3ce6f0f422ab7c9f286b84dd"
+      },
+      "state": "preparing",
+      "target_digest": "5affac576c36b63d0f66a789fb9638c591023a34d0a165ec135fafc19cbdeaf6"
+    }
+  }
 }
