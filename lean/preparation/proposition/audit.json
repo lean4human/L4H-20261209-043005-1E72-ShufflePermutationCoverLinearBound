@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k = 0 and n ≥ 1 the word domain is empty. The empty cover suffices.",
+      "clause": "even-words",
+      "conclusion": "The cover condition applies to each word in this even-word domain.",
+      "definitions": "List.ofFn enumerates the word by its positions, and count gives the multiplicity of a.",
+      "dependencies": "The position type and list construction are in the target. The mathematical definition is in §2.1, pp. 3–4.",
+      "hypotheses": "Zero occurrences are even, so letters need not all occur.",
+      "nonvacuity": "For k ≥ 1 a constant word exists and has 2n occurrences of its one letter.",
+      "quantifiers": "The alphabet is fixed by k. Every function Fin (n + n) → Fin k is a word, and evenness quantifies over all a : Fin k.",
+      "scope_and_credit": "The even-word condition is that of Grytczuk, Pawlik and Pleszczyński.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 both parts have a single position. The only permutation covers each even word of length two.",
+      "clause": "ordered-shuffle-split",
+      "conclusion": "The two equations express coverage by the prescribed γ under either orientation.",
+      "definitions": "The finset and its complement partition all positions. Their increasing order embeddings read precisely the two scattered subwords. The disjunction implements U = γ(V) or V = γ(U).",
+      "dependencies": "Finset.orderEmbOfFin gives increasing enumerations. The positional action matches §2.1, pp. 3–4.",
+      "hypotheses": "The word has total length 2n. Each part has cardinality n, and γ permutes Fin n.",
+      "nonvacuity": "Split the occurrences of each letter evenly. The resulting two subwords have identical multiplicities and hence admit some matching permutation.",
+      "quantifiers": "A split is chosen for a particular word and a particular half-word permutation. The appropriate equality holds at every half-word position.",
+      "scope_and_credit": "Proposition 2 uses AABB, ABAB and ABBA for m₂(2), fixing the half-length convention for §2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The author’s range begins at n = 1. The k = 0 case is vacuous and leaves the claim over positive alphabet sizes equivalent.",
+      "clause": "uniform-linear-cover",
+      "conclusion": "Existence of a cover with at most Cn members is equivalent to mₖ(n) ≤ Cn, since the full finite group covers and the minimum is attained.",
+      "definitions": "The cover is a finite set of permutations of the n subword positions, with cardinality at most Cn.",
+      "dependencies": "Theorem 2 supplies the binary case. The fixed TrureTuring result refutes the full target after specializing k = 8.",
+      "hypotheses": "The alphabet is finite, n is positive, and the words to be covered are even. An upper-bound real constant can be rounded up to a nonnegative integer.",
+      "nonvacuity": "The full finite permutation group covers every even word by equal-multiplicity splitting.",
+      "quantifiers": "For each k there is one C that works for every positive n. At fixed k and n the same cover precedes the universal word quantifier.",
+      "scope_and_credit": "Grytczuk, Pawlik and Pleszczyński pose §2.4 Conjecture 3. TrureTuring provides the later eight-letter obstruction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty word domain the condition on the family holds vacuously.",
+      "clause": "common-cover-for-all-words",
+      "conclusion": "Every even word at this length is covered by a member of that same family.",
+      "definitions": "Coverage means that each even word has a neighbor in the chosen permutation family under the shuffle γ-square relation.",
+      "dependencies": "Section 2.4, pp. 7–8, defines a common cover by N(X) = Eₙ.",
+      "hypotheses": "The alphabet size and positive half-length are fixed when the family is chosen.",
+      "nonvacuity": "Over any nonempty alphabet, a constant word is even at every positive half-length.",
+      "quantifiers": "The permutation set precedes the universal word quantifier. The witnessing member can depend on the word.",
+      "scope_and_credit": "This is the covering-family formulation in Conjecture 3 of Grytczuk, Pawlik and Pleszczyński.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d32b7353d36f30825e8f311c648e8d76452c84913331f23307d865fe78e79fa",
+  "repository": "lean4human/L4H-20261209-043005-1E72-ShufflePermutationCoverLinearBound",
+  "reviewer_operation": "site-review-8S6PymLwEcwenYaPSIn2bXg36tsUQyjwTaKBqTdEX2k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement encodes the fixed alphabet, even multiplicities, positive half-length, ordered complementary subwords, the two orientations of permutation similarity and a single cover of bounded cardinality for all even words at each length. Section 2.1 applies γ to each subword of length n, and Proposition 2 computes m₂(2) using AABB, ABAB and ABBA, fixing the total length as 2n despite the printed “length n” at the start of §2.4. Every even word admits a split with equal letter multiplicities, so the full symmetric group is a cover and the minimum is attained. Rounding a real upper-bound constant up gives the same existence claim over natural constants. Both language versions preserve the quantifier order. The paper asks separately for exact values of mₖ(n) and for ternary dihedral decompositions.",
+  "source_digest": "bfe99e25fe1a3614e5935acb474a498b2589d31c3ce6f0f422ab7c9f286b84dd",
+  "target_id": "proposition"
+}
