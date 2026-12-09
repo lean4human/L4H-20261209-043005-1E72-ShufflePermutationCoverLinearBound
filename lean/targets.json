@@ -24,6 +24,30 @@
           "value": "猜想问的是，在固定字母表上，同一组数量仅随词长线性增长的排列能否覆盖该长度的所有偶词。原作者证明，二字母情形用循环移位即可。八字母情形的计数论证表明，所需排列数随词长指数增长。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 0 there are no words of positive length and the empty family suffices. At n = 1 the identity permutation covers every even word. The stated range is n ≥ 1.",
+        "correspondence": {
+          "conclusion": "One finite set of at most Cn permutations covers all even words of that length, where C depends only on k.",
+          "correspondence": "Section 2.4 first prints “length n” for Eₙ. Section 2.1 identifies n as the length of each subword on which γ acts, and Proposition 2 uses the four-letter words AABB, ABAB and ABBA for m₂(2). The full permutation group covers every even word because each letter’s occurrences can be divided equally between the two subwords. The finite minimum is attained, and any real bound constant can be rounded up.",
+          "definitions": "An even word has even multiplicity for each letter. A shuffle split reads the two complementary position sets in input order. Permutation similarity holds in either of the two orientations in §2.1.",
+          "hypotheses": "There are k alphabet symbols, words have length 2n, and n ≥ 1. The group acting on the subwords is the full symmetric group on n positions.",
+          "reviewer": "site-review-8S6PymLwEcwenYaPSIn2bXg36tsUQyjwTaKBqTdEX2k",
+          "scope": "This is the linear growth question of §2.4. The same section separately asks for exact values. Conjecture 2 restricts to dihedral permutations on a ternary alphabet.",
+          "source_statement": "Conjecture 3 in §2.4, p. 8, arXiv:2308.13882v2 asks whether every k has cₖ with mₖ(n) ≤ cₖn for all n ≥ 1."
+        },
+        "dependencies": "Fixed preprint §2.1, Theorem 2 and §2.4 support the source correspondence. The target uses Mathlib list counts, finite sets and increasing position embeddings.",
+        "domains": "Naturals k, C and n with n positive. Words are functions Fin (n + n) → Fin k. Covers are finite sets of permutations of Fin n.",
+        "evidence": {
+          "audit_sha256": "d94d4073a2cf9ae4691460c06e86a61dd168b7b51c30a1751397a4a57bcdcc9b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d32b7353d36f30825e8f311c648e8d76452c84913331f23307d865fe78e79fa"
+        },
+        "nonvacuity": "For k ≥ 1 the constant words are even. For every even word a split can give both halves equal multiplicities, so the full permutation group always covers.",
+        "preparer": "site-publication-7d8fc5778bfad62f748ca1d18d8a2959a17f44f8",
+        "reviewer": "site-review-8S6PymLwEcwenYaPSIn2bXg36tsUQyjwTaKBqTdEX2k",
+        "source_sha256": "bfe99e25fe1a3614e5935acb474a498b2589d31c3ce6f0f422ab7c9f286b84dd",
+        "target_digest": "5affac576c36b63d0f66a789fb9638c591023a34d0a165ec135fafc19cbdeaf6"
+      },
       "source": {
         "authors": [
           "Jarosław Grytczuk",
@@ -36,7 +60,7 @@
         "revision": "7d8fc5778bfad62f748ca1d18d8a2959a17f44f8",
         "sha256": "bfe99e25fe1a3614e5935acb474a498b2589d31c3ce6f0f422ab7c9f286b84dd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5affac576c36b63d0f66a789fb9638c591023a34d0a165ec135fafc19cbdeaf6"
     }
   }
