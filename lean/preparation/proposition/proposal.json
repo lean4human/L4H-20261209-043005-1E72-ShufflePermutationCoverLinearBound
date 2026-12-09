@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an alphabet of size $k$. A word is even if each letter occurs an even number of times.",
+      "id": "even-words",
+      "lean_fragment": "(∀ a, Even ((List.ofFn word).count a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation $\\gamma$ of $\\{1,\\ldots,n\\}$ covers $W$ if the positions of $W$ can be partitioned into two sets of size $n$ whose letters, read in their original order, give subwords $U$ and $V$ such that $U_i=V_{\\gamma(i)}$ for every $i$, or $V_i=U_{\\gamma(i)}$ for every $i$.",
+      "id": "ordered-shuffle-split",
+      "lean_fragment": "(∀ i, word (positions.orderEmbOfFin leftSize i) =\n        word (positionsᶜ.orderEmbOfFin rightSize (permutation i))) ∨\n      (∀ i, word (positionsᶜ.orderEmbOfFin rightSize i) =\n        word (positions.orderEmbOfFin leftSize (permutation i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m_k(n)$ be the minimum size of a set of permutations that covers every even word of length $2n$ over the alphabet. Is it true that for every $k$ there is a constant $c_k$ such that $m_k(n)\\le c_k n$ for every integer $n\\ge 1$?",
+      "id": "uniform-linear-cover",
+      "lean_fragment": "∀ k : ℕ, ∃ C : ℕ, ∀ n : ℕ, 0 < n →\n    ∃ cover : Finset (Equiv.Perm (Fin n)), cover.card ≤ C * n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The covering set may depend on $k$ and $n$ and is shared by all even words of that length.",
+      "id": "common-cover-for-all-words",
+      "lean_fragment": "∀ word : Fin (n + n) → Fin k, (∀ a, Even ((List.ofFn word).count a)) →\n        ∃ permutation ∈ cover, shufflePermutationSimilar word permutation",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d8fc5778bfad62f748ca1d18d8a2959a17f44f8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition uses one natural constant per alphabet size and one family per positive half-length. A fixed eight-letter obstruction refutes the quantified bound.",
+      "credit": "Jarosław Grytczuk, Bartłomiej Pawlik and Mariusz Pleszczyński pose the conjecture in arXiv:2308.13882v2, §2.4, p. 8, and prove the binary case in Theorem 2. The later full disproof is verified by the fixed TrureTuring declaration D5.S1.Words.ShufflePermutationCover.result.",
+      "motivation": "Theorem 2 gives a cyclic-permutation cover of linear size for binary even words. In §2.4 the authors ask whether a linear-size cover exists for every fixed alphabet.",
+      "statement": "Fix an alphabet of size $k$. A word is even if each letter occurs an even number of times. For $n\\ge 1$, take a word $W$ of length $2n$. A permutation $\\gamma$ of $\\{1,\\ldots,n\\}$ covers $W$ if the positions of $W$ can be partitioned into two sets of size $n$ whose letters, read in their original order, give subwords $U$ and $V$ such that $U_i=V_{\\gamma(i)}$ for every $i$, or $V_i=U_{\\gamma(i)}$ for every $i$.\n\nLet $m_k(n)$ be the minimum size of a set of permutations that covers every even word of length $2n$ over the alphabet. Is it true that for every $k$ there is a constant $c_k$ such that $m_k(n)\\le c_k n$ for every integer $n\\ge 1$?",
+      "title": "Linear bounds for shuffle permutation covers (Grytczuk–Pawlik–Pleszczyński, Conjecture 3)"
+    },
+    "zh": {
+      "contribution": "Lean 命题为每个字母表大小选取一个自然数常数，为每个正半长选取一组排列。固定八字母表上的计数障碍否证了该上界。",
+      "credit": "Jarosław Grytczuk、Bartłomiej Pawlik 和 Mariusz Pleszczyński 在 arXiv:2308.13882v2 第 2.4 节第 8 页提出猜想，并在定理 2 证明二字母情形。后续完整否证由固定的 TrureTuring 声明 D5.S1.Words.ShufflePermutationCover.result 验证。",
+      "motivation": "定理 2 用循环移位为二字母偶词给出线性大小的覆盖集。第 2.4 节问每个固定字母表是否都有线性大小的覆盖集。",
+      "statement": "固定一个含 $k$ 个字母的字母表。如果每个字母在词中都出现偶数次，就称该词为偶词。对 $n\\ge 1$，取一个长度为 $2n$ 的词 $W$。如果可以把 $W$ 的位置分成两个各含 $n$ 个位置的集合，并按原有顺序读出子词 $U$ 和 $V$，使得对所有 $i$ 有 $U_i=V_{\\gamma(i)}$，或对所有 $i$ 有 $V_i=U_{\\gamma(i)}$，就称 $\\{1,\\ldots,n\\}$ 的排列 $\\gamma$ 覆盖 $W$。\n\n设 $m_k(n)$ 为能够覆盖该字母表上所有长度为 $2n$ 的偶词的排列集合的最小大小。对每个 $k$，是否存在常数 $c_k$，使得对每个整数 $n\\ge 1$ 都有 $m_k(n)\\le c_k n$？",
+      "title": "洗牌排列覆盖的线性上界（Grytczuk–Pawlik–Pleszczyński 猜想 3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-043005-1E72-ShufflePermutationCoverLinearBound",
+  "review_scope": {
+    "boundary_cases": "At k = 0 there are no words of positive length and the empty family suffices. At n = 1 the identity permutation covers every even word. The stated range is n ≥ 1.",
+    "correspondence": {
+      "conclusion": "One finite set of at most Cn permutations covers all even words of that length, where C depends only on k.",
+      "correspondence": "Section 2.4 first prints “length n” for Eₙ. Section 2.1 identifies n as the length of each subword on which γ acts, and Proposition 2 uses the four-letter words AABB, ABAB and ABBA for m₂(2). The full permutation group covers every even word because each letter’s occurrences can be divided equally between the two subwords. The finite minimum is attained, and any real bound constant can be rounded up.",
+      "definitions": "An even word has even multiplicity for each letter. A shuffle split reads the two complementary position sets in input order. Permutation similarity holds in either of the two orientations in §2.1.",
+      "hypotheses": "There are k alphabet symbols, words have length 2n, and n ≥ 1. The group acting on the subwords is the full symmetric group on n positions.",
+      "reviewer": "site-review-8S6PymLwEcwenYaPSIn2bXg36tsUQyjwTaKBqTdEX2k",
+      "scope": "This is the linear growth question of §2.4. The same section separately asks for exact values. Conjecture 2 restricts to dihedral permutations on a ternary alphabet.",
+      "source_statement": "Conjecture 3 in §2.4, p. 8, arXiv:2308.13882v2 asks whether every k has cₖ with mₖ(n) ≤ cₖn for all n ≥ 1."
+    },
+    "dependencies": "Fixed preprint §2.1, Theorem 2 and §2.4 support the source correspondence. The target uses Mathlib list counts, finite sets and increasing position embeddings.",
+    "domains": "Naturals k, C and n with n positive. Words are functions Fin (n + n) → Fin k. Covers are finite sets of permutations of Fin n.",
+    "nonvacuity": "For k ≥ 1 the constant words are even. For every even word a split can give both halves equal multiplicities, so the full permutation group always covers.",
+    "preparer": "site-publication-7d8fc5778bfad62f748ca1d18d8a2959a17f44f8",
+    "reviewer": "site-review-8S6PymLwEcwenYaPSIn2bXg36tsUQyjwTaKBqTdEX2k",
+    "source_sha256": "bfe99e25fe1a3614e5935acb474a498b2589d31c3ce6f0f422ab7c9f286b84dd",
+    "target_digest": "5affac576c36b63d0f66a789fb9638c591023a34d0a165ec135fafc19cbdeaf6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarosław Grytczuk",
+      "Bartłomiej Pawlik",
+      "Mariusz Pleszczyński"
+    ],
+    "locator": "arXiv:2308.13882v2, §2.4, p. 8, Conjecture 3. Proposition 2 and §2.1, pp. 3–4, identify n as the half-length.",
+    "path": "README.md",
+    "prior_credit": "Grytczuk, Pawlik, and Pleszczyński posed Conjecture 3 and proved the binary case in Theorem 2. TrureTuring later formalized an eight-letter counting obstruction that refutes the full conjecture.",
+    "revision": "7d8fc5778bfad62f748ca1d18d8a2959a17f44f8",
+    "sha256": "bfe99e25fe1a3614e5935acb474a498b2589d31c3ce6f0f422ab7c9f286b84dd"
+  },
+  "source_digest": "bfe99e25fe1a3614e5935acb474a498b2589d31c3ce6f0f422ab7c9f286b84dd",
+  "sources": {
+    "README.md": {
+      "sha256": "bfe99e25fe1a3614e5935acb474a498b2589d31c3ce6f0f422ab7c9f286b84dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Nat.Even\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.List.OfFn\n\n/-- The position set and its complement are read in increasing order. -/\ndef shufflePermutationSimilar {k n : ℕ}\n    (word : Fin (n + n) → Fin k) (permutation : Equiv.Perm (Fin n)) : Prop :=\n  ∃ positions : Finset (Fin (n + n)),\n    ∃ leftSize : positions.card = n, ∃ rightSize : positionsᶜ.card = n,\n      (∀ i, word (positions.orderEmbOfFin leftSize i) =\n        word (positionsᶜ.orderEmbOfFin rightSize (permutation i))) ∨\n      (∀ i, word (positionsᶜ.orderEmbOfFin rightSize i) =\n        word (positions.orderEmbOfFin leftSize (permutation i)))\n\n/-- Conjecture 3 of Grytczuk, Pawlik and Pleszczyński, in its covering-family form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, ∃ C : ℕ, ∀ n : ℕ, 0 < n →\n    ∃ cover : Finset (Equiv.Perm (Fin n)), cover.card ≤ C * n ∧\n      ∀ word : Fin (n + n) → Fin k, (∀ a, Even ((List.ofFn word).count a)) →\n        ∃ permutation ∈ cover, shufflePermutationSimilar word permutation\n",
+    "state": "preparing",
+    "target_digest": "5affac576c36b63d0f66a789fb9638c591023a34d0a165ec135fafc19cbdeaf6"
+  },
+  "target_id": "proposition"
+}
